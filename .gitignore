@@ -1,0 +1,26 @@
+# API credentials - IMPORTANT: Don't commit your API keys!
+# Comment out the line below if you want to commit your config
+# js/config.js
+
+# Node modules
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local
+
+# Vercel
+.vercel

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elora - Dashboard</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">Elora</div>
+            <button class="auth-btn" id="authBtn" onclick="authenticateGoogle()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 5C13.66 5 15 6.34 15 8C15 9.66 13.66 11 12 11C10.34 11 9 9.66 9 8C9 6.34 10.34 5 12 5ZM12 19.2C9.5 19.2 7.29 17.92 6 15.98C6.03 13.99 10 12.9 12 12.9C13.99 12.9 17.97 13.99 18 15.98C16.71 17.92 14.5 19.2 12 19.2Z"
+                        fill="currentColor" />
+                </svg>
+                Connect Google Calendar
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+        <div class="dashboard-grid">
+            <!-- Calendar Section -->
+            <div class="card calendar-card">
+                <div class="card-header">
+                    <h1 class="card-title">Calendar</h1>
+                    <div class="month-nav">
+                        <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
+                        <span class="current-month" id="currentMonth"></span>
+                        <button class="nav-btn" onclick="changeMonth(1)">›</button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <div class="weekday-label">Sun</div>
+                    <div class="weekday-label">Mon</div>
+                    <div class="weekday-label">Tue</div>
+                    <div class="weekday-label">Wed</div>
+                    <div class="weekday-label">Thu</div>
+                    <div class="weekday-label">Fri</div>
+                    <div class="weekday-label">Sat</div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Upcoming Events -->
+                <div class="card upcoming-card">
+                    <h2 class="section-header">Upcoming Events</h2>
+                    <div class="events-list" id="eventsList">
+                        <div class="empty-state">
+                            <div class="empty-icon">📅</div>
+                            <div class="empty-text">No events yet.<br>Upload an image to get started!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Zone -->
+                <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                    <svg class="upload-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="64" height="64" rx="12" fill="#f8fbfd" />
+                        <path d="M32 20V44M20 32H44" stroke="#2B8AB8" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="32" cy="32" r="20" stroke="#2B8AB8" stroke-width="2" stroke-dasharray="4 4" />
+                    </svg>
+                    <div class="upload-title">Drop image here</div>
+                    <div class="upload-subtitle">or click to browse</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Input -->
+    <input type="file" id="fileInput" accept="image/*" onchange="handleFileUpload(event)">
+
+    <!-- Processing Modal -->
+    <div id="processingModal">
+        <div class="modal-content">
+            <div class="modal-icon">🔍</div>
+            <h3 class="modal-title" id="processingTitle">Processing Image...</h3>
+            <p class="modal-text" id="processingText">Extracting text from your image</p>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/parser.js"></script>
+    <script src="js/ocr.js"></script>
+    <script src="js/googleCalendar.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

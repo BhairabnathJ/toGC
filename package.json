@@ -1,0 +1,20 @@
+{
+  "name": "smart-calendar-ai",
+  "version": "1.0.0",
+  "description": "AI-powered calendar event extractor from images with Google Calendar integration",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "preview": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "calendar",
+    "ai",
+    "gemini",
+    "google-calendar",
+    "ocr",
+    "image-recognition"
+  ],
+  "author": "",
+  "license": "MIT"
+}

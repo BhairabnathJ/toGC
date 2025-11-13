@@ -1,0 +1,438 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #f8fbfd 0%, #f0f7fb 100%);
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: white;
+    padding: 24px 48px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #2B8AB8 0%, #1E6A94 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.auth-btn {
+    background: linear-gradient(135deg, #2B8AB8 0%, #1E6A94 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    box-shadow: 0 4px 12px rgba(43, 138, 184, 0.3);
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(43, 138, 184, 0.4);
+}
+
+.auth-btn.connected {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.auth-btn.connected:hover {
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* Main Dashboard */
+.dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 32px;
+}
+
+/* Card Styles */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(43, 138, 184, 0.08);
+    border: 1px solid rgba(43, 138, 184, 0.1);
+    transition: all 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 8px 32px rgba(43, 138, 184, 0.12);
+}
+
+/* Calendar Card */
+.calendar-card {
+    grid-column: 1;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.card-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.month-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-btn {
+    background: linear-gradient(135deg, #f8fbfd 0%, #eef6fa 100%);
+    border: 2px solid #2B8AB8;
+    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #2B8AB8;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.nav-btn:hover {
+    background: linear-gradient(135deg, #2B8AB8 0%, #1E6A94 100%);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(43, 138, 184, 0.3);
+}
+
+.current-month {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2B8AB8;
+    min-width: 200px;
+    text-align: center;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+}
+
+.weekday-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    padding: 14px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #2B8AB8;
+    border-right: 1px solid #1E6A94;
+}
+
+.weekday-label:last-child {
+    border-right: none;
+}
+
+.calendar-day {
+    min-height: 80px;
+    padding: 10px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    font-size: 15px;
+    color: #2d3748;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    position: relative;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    background: white;
+}
+
+.calendar-day:nth-child(7n + 7) {
+    border-right: none;
+}
+
+.calendar-day:nth-last-child(-n + 7) {
+    border-bottom: none;
+}
+
+.calendar-day:hover {
+    background: #f7fafc;
+}
+
+.calendar-day.today {
+    background: #2B8AB8;
+    color: white;
+    font-weight: 700;
+}
+
+.calendar-day.today:hover {
+    background: #1E6A94;
+}
+
+.calendar-day.has-event::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 5px;
+    height: 5px;
+    background: #2B8AB8;
+    border-radius: 50%;
+}
+
+.calendar-day.today.has-event::after {
+    background: white;
+}
+
+.calendar-day.other-month {
+    color: #cbd5e0;
+    background: #f8fafc;
+}
+
+.calendar-day.other-month:hover {
+    background: #f1f5f9;
+}
+
+/* Sidebar */
+.sidebar {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Upcoming Events */
+.upcoming-card {
+    max-height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+}
+
+.events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.events-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.events-list::-webkit-scrollbar-track {
+    background: #f8fbfd;
+    border-radius: 10px;
+}
+
+.events-list::-webkit-scrollbar-thumb {
+    background: #2B8AB8;
+    border-radius: 10px;
+}
+
+.event-item {
+    background: linear-gradient(135deg, #f8fbfd 0%, #ffffff 100%);
+    border: 1px solid #e8f4f8;
+    border-left: 4px solid #2B8AB8;
+    border-radius: 14px;
+    padding: 16px;
+    transition: all 0.2s;
+}
+
+.event-item:hover {
+    border-left-width: 6px;
+    transform: translateX(2px);
+    box-shadow: 0 4px 12px rgba(94, 196, 232, 0.1);
+}
+
+.event-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2B8AB8;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.event-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+
+.event-time {
+    font-size: 13px;
+    color: #718096;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: #a0aec0;
+}
+
+.empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.3;
+}
+
+.empty-text {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Upload Zone */
+.upload-zone {
+    border: 2px dashed #2B8AB8;
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    background: linear-gradient(135deg, #f8fbfd 0%, #ffffff 100%);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.upload-zone:hover {
+    background: #f8fbfd;
+    border-color: #3BA5D1;
+}
+
+.upload-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+}
+
+.upload-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.upload-subtitle {
+    font-size: 13px;
+    color: #718096;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+/* Processing Modal */
+#processingModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+}
+
+.modal-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    color: #2B8AB8;
+    margin-bottom: 10px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.modal-text {
+    color: #718096;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        padding: 24px;
+    }
+
+    .header {
+        padding: 20px 24px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+}
